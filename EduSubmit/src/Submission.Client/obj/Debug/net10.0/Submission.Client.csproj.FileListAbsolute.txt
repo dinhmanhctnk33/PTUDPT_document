@@ -1,0 +1,14 @@
+D:\EduSubmit\src\Submission.Client\bin\Debug\net10.0\Submission.Client.exe
+D:\EduSubmit\src\Submission.Client\bin\Debug\net10.0\Submission.Client.deps.json
+D:\EduSubmit\src\Submission.Client\bin\Debug\net10.0\Submission.Client.runtimeconfig.json
+D:\EduSubmit\src\Submission.Client\bin\Debug\net10.0\Submission.Client.dll
+D:\EduSubmit\src\Submission.Client\bin\Debug\net10.0\Submission.Client.pdb
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.AssemblyInfoInputs.cache
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.AssemblyInfo.cs
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.csproj.CoreCompileInputs.cache
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.dll
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\refint\Submission.Client.dll
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.pdb
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\Submission.Client.genruntimeconfig.cache
+D:\EduSubmit\src\Submission.Client\obj\Debug\net10.0\ref\Submission.Client.dll
