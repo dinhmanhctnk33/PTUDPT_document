@@ -1,0 +1,15 @@
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.AssemblyInfoInputs.cache
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.AssemblyInfo.cs
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.csproj.CoreCompileInputs.cache
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.sourcelink.json
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\bin\Debug\net10.0\InventoryBoard.Client.exe
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\bin\Debug\net10.0\InventoryBoard.Client.deps.json
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\bin\Debug\net10.0\InventoryBoard.Client.runtimeconfig.json
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\bin\Debug\net10.0\InventoryBoard.Client.dll
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\bin\Debug\net10.0\InventoryBoard.Client.pdb
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.dll
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\refint\InventoryBoard.Client.dll
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.pdb
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\InventoryBoard.Client.genruntimeconfig.cache
+D:\PTUDPT\InventoryBoardSystem\src\InventoryBoard.Client\obj\Debug\net10.0\ref\InventoryBoard.Client.dll

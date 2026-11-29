@@ -36,7 +36,7 @@ app.MapPost("/api/supplies/{id:int}",(int id, CreateSupplyRequest request) =>
     }
 
     var newSupply = new SupplyDto(
-        Id: supplies.Count()>0 ? supplies>count() + 1 : 1,
+        Id: supplies.Count()>0 ? supplies.Count() + 1 : 1,
         Name: request.Name.Trim(),
         isPurchased: false
     );
