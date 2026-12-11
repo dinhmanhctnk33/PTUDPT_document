@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Graphql.Api/Graphql.Api.csproj" />
+    <Project Path="src/Graphql.Client/Graphql.Client.csproj" />
+  </Folder>
+</Solution>
