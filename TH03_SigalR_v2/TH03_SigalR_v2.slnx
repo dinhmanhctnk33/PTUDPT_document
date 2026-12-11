@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SigalR.Api/SigalR.Api.csproj" />
+    <Project Path="src/SigalR.Client/SigalR.Client.csproj" />
+  </Folder>
+</Solution>
