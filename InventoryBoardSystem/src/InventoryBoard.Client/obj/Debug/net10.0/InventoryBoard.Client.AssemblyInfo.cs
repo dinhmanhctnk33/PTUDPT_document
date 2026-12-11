@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InventoryBoard.Client")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eec961d5680b44f67d0273e051ba0f238c0143a1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ddb5a9fc140cd239e7742dca82c9fa16cab958e")]
 [assembly: System.Reflection.AssemblyProductAttribute("InventoryBoard.Client")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InventoryBoard.Client")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
