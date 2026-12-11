@@ -55,30 +55,50 @@ else
 }
 
 //C2. Nhập tên vật tư từ người dùng và gửi yêu cầu POST tới server để tạo mới vật tư
-Console.WriteLine("Nhap ten vat tu can bo sung: ");
-while (true)
+// Console.WriteLine("Nhap ten vat tu can bo sung: ");
+// while (true)
+// {
+//     Console.Write("> Ten vat tu: ");
+//     var name = Console.ReadLine();
+
+//     if(string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase))
+//     {
+//         break;
+//     }
+
+//     var createRequest = new CreateSupplyRequest(name ?? string.Empty);
+//     var response = await http.PostAsJsonAsync("/api/supplies", createRequest);
+//     if(response.StatusCode == HttpStatusCode.Created)
+//     {
+//         var newSupply = await response.Content.ReadFromJsonAsync<SupplyItem>();
+//         Console.WriteLine($"[CREATED] {newSupply?.Id} - {newSupply?.Name}");
+//     }
+//     else
+//     {
+//         var error = await response.Content.ReadFromJsonAsync<ApiError>();
+//         Console.WriteLine($"[ERROR] {error?.Code} - {error?.Message}");
+//     }
+// }
+
+//C2. Nhập tên vật tư từ người dùng và gửi yêu cầu POST tới server để tạo mới vật tư
+Console.WriteLine("Nhap ten vat tu can bo sung:");
+Console.Write("Ten vat tu: ");
+var name = Console.ReadLine();
+var createRequest =  new CreateSupplyRequest(name ?? string.Empty);
+var response = await http.PostAsJsonAsync("/api/supplies", createRequest);
+if(response.StatusCode == HttpStatusCode.Created)
 {
-    Console.Write("> Ten vat tu: ");
-    var name = Console.ReadLine();
-
-    if(string.Equals(name, "exit", StringComparison.OrdinalIgnoreCase))
-    {
-        break;
-    }
-
-    var createRequest = new CreateSupplyRequest(name ?? string.Empty);
-    var response = await http.PostAsJsonAsync("/api/supplies", createRequest);
-    if(response.StatusCode == HttpStatusCode.Created)
-    {
-        var newSupply = await response.Content.ReadFromJsonAsync<SupplyItem>();
-        Console.WriteLine($"[CREATED] {newSupply?.Id} - {newSupply?.Name}");
-    }
-    else
-    {
-        var error = await response.Content.ReadFromJsonAsync<ApiError>();
-        Console.WriteLine($"[ERROR] {error?.Code} - {error?.Message}");
-    }
+    var newSupply = await response.Content.ReadFromJsonAsync<SupplyItem>();
+    Console.WriteLine($"[CREATED] {newSupply?.Id} - {newSupply?.Name}");
+    return;
 }
+else
+{
+    var error = await response.Content.ReadFromJsonAsync<ApiError>();
+    Console.WriteLine($"[ERROR] {error?.Code} - {error?.Message}");
+    return;
+}
+
 
 record SupplyItem(
     int Id,

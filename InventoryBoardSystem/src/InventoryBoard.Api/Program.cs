@@ -6,8 +6,8 @@ var app = builder.Build();
 
 var supplies =  new List<SupplyItem>
 {
-    new (1, "Apples", false),
-    new (2, "Bananas", true),
+    new (1, "May tron", false),
+    new (2, "Binh nuoc", true),
 };
 
 app.MapGet("/", () => Results.Ok(new
@@ -26,6 +26,22 @@ app.MapGet("/api/supplies/{id:int}", (int id) =>
     return supply is not null ? Results.Ok(supply) : Results.NotFound(new ApiError("SUPPLY_NOT_FOUND","Khong tim thay vat tu ban can"));
 });
 
+//D1. PUT cập nhật trạng thái vật tư
+app.MapPut("/api/supplies/{id:int}", async(int id, UpdateSupplyRequest request, IHubContext<SupplyHub> hubContext) =>
+{
+    var supply = supplies.FirstOrDefault(item => item.Id == id);
+    if (supply is null)
+    {
+        return Results.NotFound(new ApiError("SUPPLY_NOT_FOUND","Khong tim thay vat tu ban can"));
+    }
+
+    supply = supply with { IsPurchased = request.IsPurchased };
+    //D2. Gửi thông báo tới tất cả client đã kết nối tới hub SignalR về việc vật tư đã được cập nhật
+    await hubContext.Clients.All.SendAsync("SupplyUpdated", supply);
+    return Results.Ok(supply);
+}
+);
+
 //A3. POST thêm mới vật tư
 app.MapPost("/api/supplies", async (CreateSupplyRequest request, IHubContext<SupplyHub> hubContext) =>
 {
@@ -40,28 +56,15 @@ app.MapPost("/api/supplies", async (CreateSupplyRequest request, IHubContext<Sup
         Name: request.Name.Trim(),
         IsPurchased: false
     );
-    supplies.Add(newSupply);
+    lock (supplies)
+    {
+        supplies.Add(newSupply);
+    }
+    //B2. Gửi thông báo tới tất cả client đã kết nối tới hub SignalR về việc vật tư mới được tạo
     await hubContext.Clients.All.SendAsync("SupplyCreated", newSupply);
     return Results.Created($"/api/supplies/{newSupply.Id}",newSupply);
 });
-
-//D1. PUT cập nhật trạng thái vật tư
-app.MapPut("/api/supplies/{id:int}", async(int id, UpdateSupplyRequest request, IHubContext<SupplyHub> hubContext) =>
-{
-    var supply = supplies.FirstOrDefault(item => item.Id == id);
-    if (supply is null)
-    {
-        return Results.NotFound(new ApiError("SUPPLY_NOT_FOUND","Khong tim thay vat tu ban can"));
-    }
-
-    supply = supply with { IsPurchased = request.IsPurchased };
-    //D2. Gửi thông báo tới tất cả client đã kết nối tới hub SignalR về việc vật tư đã được cập nhật
-    await hubContext.Clients.All.SendAsync("SupplyUpdated", supply);
-    return Results.Ok(supply);
-    
-}
-);
-// Ánh xạ vào /hubs/supplies để client có thể kết nối tới hub bằng MapHub<SupplyHub>
+//B1. Ánh xạ vào /hubs/supplies để client có thể kết nối tới hub bằng MapHub<SupplyHub>
 app.MapHub<SupplyHub>("/hubs/supplies");
 app.Run();
 
