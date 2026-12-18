@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "DBj+mFaPBSc=",
+  "success": true,
+  "projectFilePath": "D:\\PTUDPT\\TH05_gRPC_v3\\src\\Submission.Api\\Submission.Api.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\FPT\\.nuget\\packages\\google.protobuf\\3.37.0\\google.protobuf.3.37.0.nupkg.sha512",
+    "C:\\Users\\FPT\\.nuget\\packages\\grpc.core.api\\2.85.0\\grpc.core.api.2.85.0.nupkg.sha512",
+    "C:\\Users\\FPT\\.nuget\\packages\\grpc.net.client\\2.85.0\\grpc.net.client.2.85.0.nupkg.sha512",
+    "C:\\Users\\FPT\\.nuget\\packages\\grpc.net.common\\2.85.0\\grpc.net.common.2.85.0.nupkg.sha512",
+    "C:\\Users\\FPT\\.nuget\\packages\\grpc.tools\\2.86.0\\grpc.tools.2.86.0.nupkg.sha512"
+  ],
+  "logs": []
+}

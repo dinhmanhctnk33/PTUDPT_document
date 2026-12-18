@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+//Tùy chọn chỉ định namespace riêng
+option csharp_namespace = "Grading.GrpcService";
+
+package edusubmit.grading;
+
+// Định nghĩa dịch vụ nền chấm điểm.
+service GradingService {
+  // Trả về kết quả chấm với tham số truyền vào là GradeSubmissionRequest, yêu cầu trả về GradeSubmissionReply 
+  rpc GradeSubmission (GradeSubmissionRequest) returns (GradeSubmissionReply);
+}
+
+//Thông điệp yêu cầu chấm điểm bài nộp gồm các trường submission_id, assignment_id, student_id, answer_text
+message GradeSubmissionRequest {
+  int32 submission_id = 1;
+  int32 assignment_id = 2;
+  string student_id = 3;
+  string answer_text = 4;
+}
+
+//Thông điệp trả lời bao gồm các trường submission_id, score, feedback, grader
+message GradeSubmissionReply {
+  int32 submission_id = 1;
+  int32 score = 2;
+  string feedback = 3;
+  string grader = 4;
+}
