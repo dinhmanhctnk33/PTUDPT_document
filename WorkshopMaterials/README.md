@@ -1,10 +1,51 @@
-# Bài kiểm tra số 2
+# Hướng dẫn chạy - Cấp vật tư cho xưởng
 
-Giải nén toàn bộ gói rồi mở Test02Starter.slnx. Viết bài trong ba project Client, Server và Worker theo mã đề được giao. Tự chọn vị trí, tạo hợp đồng .proto và cấu hình sinh mã cho máy khách và máy chủ.
+## 1. Khởi động RabbitMQ (Docker)
 
-Máy cần có .NET 10 SDK và RabbitMQ trên localhost. Trong thư mục chứa solution, chạy:
+```bash
+docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+```
 
-    dotnet restore Test02Starter.slnx
-    dotnet build Test02Starter.slnx --no-restore
+*(Nếu container đã có sẵn: `docker start rabbitmq`)*
 
-NuGet sử dụng thư mục offline-feed đi kèm. Nộp mã nguồn cả solution theo đề.
+Kiểm tra RabbitMQ đã sẵn sàng:
+
+```bash
+docker logs rabbitmq --tail 10
+```
+
+*(Đợi đến khi thấy dòng `Server startup complete`)*
+
+## 2. Build solution
+
+Mở terminal tại thư mục gốc chứa file `WorkshopMaterials.slnx`:
+
+```bash
+dotnet restore WorkshopMaterials.slnx
+dotnet build WorkshopMaterials.slnx --no-restore
+```
+
+## 3. Chạy các ứng dụng (3 cửa sổ Terminal riêng)
+
+**Terminal 1 — Worker:**
+
+```bash
+dotnet run --project Worker
+```
+
+**Terminal 2 — Server:**
+
+```bash
+dotnet run --project Server
+```
+
+**Terminal 3 — Client:**
+
+```bash
+dotnet run --project Client -- "VT-001" 10
+```
+
+## 4. Test nhanh các trường hợp lỗi
+
+* **Mã mặt hàng rỗng:** `dotnet run --project Client -- "   " 5`
+* **Số lượng < 1:** `dotnet run --project Client -- "VT-001" 0`
